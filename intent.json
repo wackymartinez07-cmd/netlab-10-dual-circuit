@@ -1,0 +1,10 @@
+{
+  "site_cidr": "10.10.0.0/16",
+  "lan_ids": [
+    10,
+    20
+  ],
+  "wan_count": 2,
+  "primary_ad": 1,
+  "backup_ad": 200
+}

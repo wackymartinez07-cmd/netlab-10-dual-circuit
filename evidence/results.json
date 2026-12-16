@@ -3,10 +3,11 @@
   "packetTracer": "9.0.1.0858",
   "sha256": {
     "build/plan.json": "2462366d8269a51f6d3d9a01327c1d7f4ee011eb26ce418dcc2869c2c4a243c0",
-    "lab.pkt": "20ce850cbced3cc293a5c26bd5f52138a259082321f2477d77b884694b17501b",
-    "evidence/topology.png": "fc1f4d14542e961f12d67b163545e700e6ee3399dc2d0c537f24a72e96116bf4"
+    "lab.pkt": "49d64ba1c02b55e1f7eec67b624710e34a5b769868a44538d868af8cdb73bae4",
+    "evidence/topology.png": "7d417ddcfb9c509cc3ba5c23aefe93a855403ce5f799a736d0aea9825648e480",
+    "presentation.json": "c1b20ed8d89da15664137d99fe79b44d271000e31860c21c364d26062a7bf1f3"
   },
-  "packetBytes": 63560,
+  "packetBytes": 66425,
   "devices": 6,
   "links": 6,
   "offline": {
@@ -326,6 +327,9 @@
         "devices": 6,
         "links": 6,
         "implicitPowerDevices": 1,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0"
+        ],
         "matchedPortPairs": 6,
         "addressDifferences": [],
         "unnumbered": [],
@@ -401,6 +405,30 @@
         "html_bytes": 40
       },
       "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "native presentation",
+      "source": "logical workspace",
+      "destination": "saved Packet Tracer project",
+      "expectation": "exact editable labels, scenario, flow diagram and project description",
+      "actual": {
+        "devices": 6,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0"
+        ],
+        "matchedNotes": 10,
+        "projectDescription": true
+      },
+      "pass": true
     }
-  ]
+  ],
+  "presentation": {
+    "nativeNotes": 10,
+    "verifiedAfterReopen": true,
+    "networkSourceSha256": "20ce850cbced3cc293a5c26bd5f52138a259082321f2477d77b884694b17501b",
+    "provenance": "Baseline and fault exercises used the original network. The reopened phase tested the annotated binary without reapplying any device or service configuration."
+  }
 }

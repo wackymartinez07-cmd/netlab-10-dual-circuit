@@ -1,0 +1,55 @@
+{
+  "description": "10   /   Continuity | The second circuit\n\nAn office renews its direct link to a recovery center. Staff need access during the circuit cutover.\n\nA national office has a primary circuit and a second directly connected path to a recovery site. Both routers prefer a static route at administrative distance 1 over a floating route at 200.\n\nTest: Check the exact destination, next hop and administrative distance at **both ends**. A forward-only route change is not evidence that replies follow the other circuit. Pair the route readings with a fresh ping and HTTP marker.\n\nExpected: With R1 G0/0 shut, both routers selected distance 200: R1 via 10.10.250.6 and R2 via 10.10.250.5. PC1 retrieved the recovery page. Restoring the link brought back .2 and .1 at distance 1, including after reopen.",
+  "notes": [
+    {
+      "x": 42,
+      "y": 38,
+      "text": "<table width=\"355\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   10     FLOATING ROUTES</span><br><span style=\"font-size:22px;color:#FFFFFF;font-weight:bold;\">The second circuit</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">The primary line to a recovery center goes<br>down. Office staff still need the recovery<br>portal.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Shut R1 G0/0. Check routes on both routers<br>and open the page from PC1. Restore the<br>primary.</span></td></tr></table>"
+    },
+    {
+      "x": 1516,
+      "y": 38,
+      "text": "<table width=\"354\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">FORWARD AND RETURN PATHS</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">AD 1</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">Primary</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\"> .2 / .1</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">AD 200</span></td><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">Backup</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">.6 / .5</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">Next hops are in 10.10.250.0/24.<br>Only direct circuit failure is tested.</span></td></tr></table>"
+    },
+    {
+      "x": 749,
+      "y": 26,
+      "text": "<table width=\"365\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">G0/0   /   Primary   ·   10.10.250.0/30</span></td></tr></table>"
+    },
+    {
+      "x": 749,
+      "y": 125,
+      "text": "<table width=\"365\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">G0/1   /   Backup   ·   10.10.250.4/30</span></td></tr></table>"
+    },
+    {
+      "x": 601,
+      "y": 221,
+      "text": "<table width=\"268\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:14px;color:#135A97;font-weight:bold;\">R1   /   Office edge</span><br><span style=\"font-size:13px;color:#162F49;\">Destination   10.10.20.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 996,
+      "y": 221,
+      "text": "<table width=\"268\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#DEF5EC\" align=\"left\"><span style=\"font-size:14px;color:#026C67;font-weight:bold;\">R2   /   Recovery edge</span><br><span style=\"font-size:13px;color:#162F49;\">Destination   10.10.10.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 596,
+      "y": 343,
+      "text": "<table width=\"229\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">Office   /   10.10.10.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 1040,
+      "y": 343,
+      "text": "<table width=\"229\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">Recovery   /   10.10.20.0/24</span></td></tr></table>"
+    },
+    {
+      "x": 404,
+      "y": 615,
+      "text": "<table width=\"264\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">National office   /   Client</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.10.10.11/24   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 1194,
+      "y": 615,
+      "text": "<table width=\"264\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Recovery center   /   Portal</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.10.20.10/24   ·   SW2 F0/1</span></td></tr></table>"
+    }
+  ]
+}
